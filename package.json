@@ -1,0 +1,74 @@
+{
+  "name": "seaweedfs-typescript",
+  "version": "0.1.0",
+  "description": "Stream files to SeaweedFS by path or file ID and run a persistent single-node HTTP server in Node.js.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=22.15"
+  },
+  "keywords": [
+    "seaweedfs",
+    "filer",
+    "object-storage",
+    "filesystem",
+    "typescript"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./server": {
+      "types": "./dist/server/index.d.ts",
+      "default": "./dist/server/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "seaweedfs": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "examples",
+    "README.md",
+    "GUIDE.md",
+    "FEATURES.md",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepack": "npm run build",
+    "typecheck": "tsc -p tsconfig.test.json",
+    "lint": "oxlint --deny-warnings .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "test:reference": "npm run build && node --test reference/*.test.mjs",
+    "test:package": "npm run build && node scripts/package.mjs",
+    "test:streaming": "npm run build && node --max-old-space-size=48 scripts/streaming.mjs",
+    "check": "npm run format:check && npm run lint && npm run typecheck && npm test && node scripts/package.mjs",
+    "demo": "npm run build && node examples/quickstart.mjs",
+    "demo:parquet": "npm run build && node examples/parquet.mjs",
+    "demo:review": "node scripts/review.mjs"
+  },
+  "dependencies": {
+    "busboy": ">=1.6"
+  },
+  "devDependencies": {
+    "@types/busboy": ">=1.5",
+    "@types/node": ">=22.15",
+    "oxlint": ">=1",
+    "parquet-typescript": ">=0.2",
+    "prettier": ">=3",
+    "typescript": ">=5.9"
+  },
+  "prettier": {
+    "singleQuote": true,
+    "printWidth": 110,
+    "proseWrap": "always"
+  }
+}
