@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { createRequire } from 'node:module';
 import { createReadStream, createWriteStream } from 'node:fs';
 import { link, mkdtemp, rename, rm, stat } from 'node:fs/promises';
 import { basename, dirname, join } from 'node:path';
@@ -9,6 +10,7 @@ import { integer } from './protocol.js';
 
 const help = `SeaweedFS TypeScript
 
+Usage:
   seaweedfs serve [--dir DIRECTORY] [--master-port 9333] [--volume-port 8080] [--filer-port 8888]
   seaweedfs status
   seaweedfs mkdir PATH
@@ -23,6 +25,13 @@ const help = `SeaweedFS TypeScript
   seaweedfs upload FILE [--type MIME] [--ttl 1h] [--collection NAME]
   seaweedfs download FID [FILE] [--range 0-99] [--force]
   seaweedfs delete-fid FID
+
+Options:
+  -h, --help  Show this help
+  --version   Print the package version
+
+Example:
+  seaweedfs get /reports/sales.csv - --range 0-9
 
 Use - for stdin or stdout. Downloads default to stdout. Byte ranges include both ends.
 Set --filer URL and --master URL or SEAWEEDFS_FILER and SEAWEEDFS_MASTER.
@@ -172,6 +181,11 @@ async function paths(command: string): Promise<void> {
 
 async function main(): Promise<void> {
   const command = process.argv[2];
+  if (command === '--version' && process.argv.length === 3) {
+    const { version } = createRequire(import.meta.url)('../package.json') as { version: string };
+    console.log(version);
+    return;
+  }
   switch (command) {
     case undefined:
     case '--help':

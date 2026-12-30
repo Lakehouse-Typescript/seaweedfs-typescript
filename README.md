@@ -3,7 +3,7 @@
 Stream files to SeaweedFS by path or file ID. Use the Node.js client with an existing cluster, or start a
 single-node TypeScript server with in-memory or persistent storage.
 
-Node.js 22.15+ · [Guide](GUIDE.md) · [HTTP compatibility](FEATURES.md) · [Apache 2.0](LICENSE) ·
+Node.js 22.15+ · [Quick start](#quick-start) · [CLI](#run-locally) · [Guide](https://github.com/Lakehouse-Typescript/seaweedfs-typescript/blob/main/GUIDE.md) · [HTTP compatibility](https://github.com/Lakehouse-Typescript/seaweedfs-typescript/blob/main/FEATURES.md) · [Ecosystem](https://github.com/Lakehouse-Typescript/lakehouse-ecosystem-docs) · [Apache 2.0](LICENSE) ·
 [Notice](NOTICE)
 
 ## Quick start
@@ -53,6 +53,10 @@ the saved receipts. See [versioned scans](GUIDE.md#share-file-versions-between-q
 differences between a live directory and a fixed list of inputs.
 
 ## Run locally
+
+Run `node dist/cli.js --help` for storage and network options, or `node dist/cli.js --version` for the installed version.
+
+In the range request below, both endpoints count. The first ten bytes spell `city,total`.
 
 Start a persistent node from the repository with `npm run build` followed by
 `node dist/cli.js serve --dir ./seaweed-data`. The server listens on loopback. In another terminal, run these
