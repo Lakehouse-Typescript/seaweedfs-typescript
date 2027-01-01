@@ -28,7 +28,7 @@ Usage:
 
 Options:
   -h, --help  Show this help
-  --version   Print the package version
+  --version   Print the installed version
 
 Example:
   seaweedfs get /reports/sales.csv - --range 0-9

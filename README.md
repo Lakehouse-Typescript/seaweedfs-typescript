@@ -8,7 +8,7 @@ Node.js 22.15+ · [Quick start](#quick-start) · [Install from source](#install-
 
 ## Quick start
 
-Run the [example](examples/quickstart.mjs) from the repository root. It starts a temporary server, writes a
+Run the [CSV and file ID example](examples/quickstart.mjs) from the repository root. It starts a temporary server, writes a
 CSV, appends a row, reads the header, and stores a message by file ID.
 
 ```sh
@@ -75,7 +75,18 @@ downloads, direct uploads and remote endpoint configuration.
 
 ## Install from source
 
-From the repository root, install this checkout in a temporary project. The last command prints the version of the installed `seaweedfs` CLI.
+### Run the local CLI
+
+After `npm install` and `npm run build` in the repository root, use these commands to see the options and version for `seaweedfs`.
+
+```sh
+npm run --silent cli -- --help
+npm run --silent cli -- --version
+```
+
+### Test the npm archive
+
+Pack the checkout and install the archive in a temporary project. The final command prints the version of `seaweedfs` from that project.
 
 ```sh
 npm install

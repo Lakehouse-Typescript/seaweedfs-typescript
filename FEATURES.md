@@ -1,5 +1,7 @@
 # HTTP compatibility
 
+[Project overview](README.md) · [Quick start](README.md#quick-start) · [CLI](README.md#run-locally) · [Guide](GUIDE.md)
+
 The client targets the native [Filer](https://github.com/seaweedfs/seaweedfs/wiki/Filer-Server-API),
 [master](https://github.com/seaweedfs/seaweedfs/wiki/Master-Server-API) and
 [volume](https://github.com/seaweedfs/seaweedfs/wiki/Volume-Server-API) HTTP APIs. The embedded server

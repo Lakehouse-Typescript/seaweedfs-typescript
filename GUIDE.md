@@ -1,5 +1,9 @@
 # SeaweedFS TypeScript guide
 
+[Project overview](README.md) · [Quick start](README.md#quick-start) · [CLI](README.md#run-locally) · [Features](FEATURES.md)
+
+[Choose an address](#choose-an-address) · [Stream files](#stream-files) · [Inspect and organize files](#inspect-and-organize-files) · [Use file IDs](#use-file-ids) · [Read Parquet ranges](#read-parquet-ranges) · [Scan a directory or replay a selection](#scan-a-directory-or-replay-a-selection) · [Configure requests](#configure-requests) · [Embed a server](#embed-a-server) · [Command line](#command-line) · [Development](#development)
+
 ## Choose an address
 
 Use a Filer path for a named file that belongs in a directory. Use a file ID for an object you want to address
