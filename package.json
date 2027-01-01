@@ -2,6 +2,14 @@
   "name": "seaweedfs-typescript",
   "version": "0.1.0",
   "description": "Stream files to SeaweedFS by path or file ID and run a persistent single-node HTTP server in Node.js.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Lakehouse-Typescript/seaweedfs-typescript.git"
+  },
+  "homepage": "https://github.com/Lakehouse-Typescript/seaweedfs-typescript#readme",
+  "bugs": {
+    "url": "https://github.com/Lakehouse-Typescript/seaweedfs-typescript/issues"
+  },
   "type": "module",
   "license": "Apache-2.0",
   "engines": {

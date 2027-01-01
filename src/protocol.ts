@@ -1,3 +1,7 @@
+import type { Assignment } from './client/types.js';
+
+export type FileIdRange = Pick<Assignment, 'fid' | 'count'>;
+
 export interface FileId {
   volumeId: number;
   key: bigint;
@@ -38,7 +42,7 @@ export function formatFileId({ volumeId, key, cookie }: FileId): string {
   return volumeId + ',' + (hex.length % 2 ? '0' : '') + hex + cookie.toString(16).padStart(8, '0');
 }
 
-export function assignedFileId(assignment: { fid: string; count: number }, index: number): string {
+export function assignedFileId(assignment: FileIdRange, index: number): string {
   parseFileId(assignment.fid);
   integer(assignment.count, 'count', 1, 0xffffffff);
   integer(index, 'index', 0, assignment.count - 1);

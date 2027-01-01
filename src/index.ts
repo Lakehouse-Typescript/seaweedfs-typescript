@@ -5,7 +5,7 @@ import type { ClientOptions } from './client/types.js';
 
 export { FilerClient, MasterClient, VolumeClient };
 export { SeaweedFSError } from './client/http.js';
-export { assignedFileId, parseFileId, formatFileId, type FileId } from './protocol.js';
+export { assignedFileId, parseFileId, formatFileId, type FileId, type FileIdRange } from './protocol.js';
 export type { RangeFile } from './client/range-file.js';
 export type { FileReference, RangeSource, RangeSourceOptions } from './client/range-source.js';
 export type * from './client/types.js';
